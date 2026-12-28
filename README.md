@@ -1,5 +1,7 @@
 # Digit Network
 
+**Live demo:** https://neural-network-digits.vercel.app
+
 Draw a digit or a letter and watch a small neural network recognise it, live in the browser.
 The network is written from scratch with NumPy. No TensorFlow or PyTorch.
 
@@ -12,7 +14,7 @@ The networks never saw the test images during training.
 
 ## Run it
 
-Open `web/index.html` in a browser. Both trained models are already included.
+Open the live demo above, or open `web/index.html` in a browser. Both trained models are already included.
 
 To train them again:
 
