@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digit and letter network</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="panel">
+    <div id="modes" role="group" aria-label="What to recognise">
+      <button type="button" data-mode="digits">Digits 0-9</button>
+      <button type="button" data-mode="letters">Letters A-Z</button>
+    </div>
+    <h1 id="title">Draw a digit</h1>
+    <canvas id="pad" width="280" height="280" aria-label="Drawing area"></canvas>
+    <button id="clear" type="button">Clear</button>
+
+    <p id="result" aria-live="polite"></p>
+
+    <p class="label">Or try a real example</p>
+    <div id="samples"></div>
+  </section>
+
+  <section class="stage">
+    <canvas id="network" role="img" aria-label="Live view of the neural network"></canvas>
+    <p class="key">
+      <span class="blue">Blue</span> links push a neuron on,
+      <span class="red">red</span> links push it off.
+      Brighter circles are more active.
+    </p>
+  </section>
+</main>
+<p class="foot" id="about"></p>
+
+<script src="model.js"></script>
+<script src="model-letters.js"></script>
+<script src="network.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

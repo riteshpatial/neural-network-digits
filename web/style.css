@@ -1,0 +1,79 @@
+:root {
+  color-scheme: dark;
+  --blue: #19c3e6;
+  --red: #ff4b2b;
+  --grey: #a3a3a3;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #f2f2f2;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 24px;
+}
+
+#modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 280px; margin-bottom: 16px; }
+#modes [aria-pressed="true"] { background: #f2f2f2; border-color: #f2f2f2; color: #000; }
+
+h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.1; }
+
+#pad {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  background: #000;
+  border: 1px solid #555;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;   /* let a finger draw instead of scrolling */
+}
+
+button {
+  min-height: 44px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #1a1a1a;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #333; }
+button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+#clear { width: 100%; max-width: 280px; margin-top: 10px; }
+
+#result { min-height: 60px; margin: 16px 0; font-size: 20px; }
+#result strong { font-size: 40px; line-height: 1; }
+
+.label { margin: 0 0 8px; color: var(--grey); }
+#samples { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 280px; }
+#samples.many { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+#samples.many button { min-height: 36px; padding: 0; }
+
+#network { display: block; width: 100%; height: min(74vh, 720px); min-height: 420px; }
+.key, .foot { margin: 0; color: var(--grey); font-size: 15px; }
+.key { text-align: center; }
+.foot { padding: 0 24px 20px; }
+.blue { color: var(--blue); }
+.red { color: var(--red); }
+
+@media (max-width: 680px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  #network { height: 440px; }
+  .foot { padding: 0 16px 16px; }
+}
